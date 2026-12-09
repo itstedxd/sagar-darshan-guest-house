@@ -412,8 +412,8 @@ function PrivacyPolicy() {
         <li><strong>Hosting logs:</strong> Our hosting provider (Vercel) may process standard technical request logs (such as IP address, browser type and requested URL) to deliver pages securely and prevent abuse.</li>
       </ul>
     </section>
-    <section className="detail-section"><h2>Cookies and third-party services</h2>
-      <p>This website does not set advertising or tracking cookies. The <a href="/contact/#map">Contact page</a> embeds Google Maps, which is governed by Google's Privacy Policy when loaded in your browser.</p>
+    <section className="detail-section"><h2>Advertising, cookies and third-party services</h2>
+      <p>We promote this website through Google Ads and may use cookies, URL parameters, or measurement tags (such as Google Ads conversion tracking or analytics) to measure ad performance and improve visitor experience. The <a href="/contact/#map">Contact page</a> also embeds Google Maps. Data processed by Google services is governed by Google's Privacy Policy, and you can manage or opt out of personalized advertising through Google Ad Settings or your browser cookie controls.</p>
     </section>
     <section className="detail-section"><h2>Sensitive information</h2>
       <p>Do not send identity document numbers, Aadhaar/PAN details, or credit/debit card details through the enquiry form or unencrypted email.</p>
