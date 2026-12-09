@@ -51,6 +51,8 @@ if (origin) {
     '/pilgrim-guide/': ['0.8', 'monthly'],
     '/faq/': ['0.8', 'monthly'],
     '/gallery/': ['0.7', 'monthly'],
+    '/privacy-policy/': ['0.4', 'yearly'],
+    '/terms/': ['0.4', 'yearly'],
   };
   const urls = Object.keys(pages)
     .map((route) => {

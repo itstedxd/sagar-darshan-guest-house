@@ -401,7 +401,66 @@ function Faq() {
   return <><p>Answers to common questions about room charges, check-in, booking changes and visiting the temple.</p><div className="faq-list">{questions.map(([question, answer]) => <section id={question.startsWith('How do I cancel') ? 'cancellations' : undefined} key={question}><h2>{question}</h2><p>{answer}</p></section>)}</div></>;
 }
 
-const views = { '/rooms/': Rooms, '/facilities/': Facilities, '/pilgrim-guide/': Pilgrimage, '/gallery/': Gallery, '/contact/': Contact, '/stay-enquiry/': Enquiry, '/faq/': Faq };
+function PrivacyPolicy() {
+  return <>
+    <p>Effective date: <time dateTime="2026-12-09">9 December 2026</time>. This Privacy Policy explains how this website handles information when you browse pages or initiate a stay enquiry.</p>
+    <section className="detail-section"><h2>Information we collect</h2>
+      <p>This website is a static informational and stay-enquiry site. It does not require user accounts, does not process online payments, and does not store form submissions on a web server.</p>
+      <ul className="info-list">
+        <li><strong>Stay enquiry form:</strong> Details you type (name, dates, room preference, guest count and optional notes) stay in your browser and are used solely to compose a draft in your own email app.</li>
+        <li><strong>Phone and WhatsApp:</strong> Tapping the Call or WhatsApp buttons opens your phone dialler or WhatsApp directly to connect with <Phone />.</li>
+        <li><strong>Hosting logs:</strong> Our hosting provider (Vercel) may process standard technical request logs (such as IP address, browser type and requested URL) to deliver pages securely and prevent abuse.</li>
+      </ul>
+    </section>
+    <section className="detail-section"><h2>Cookies and third-party services</h2>
+      <p>This website does not set advertising or tracking cookies. The <a href="/contact/#map">Contact page</a> embeds Google Maps, which is governed by Google's Privacy Policy when loaded in your browser.</p>
+    </section>
+    <section className="detail-section"><h2>Sensitive information</h2>
+      <p>Do not send identity document numbers, Aadhaar/PAN details, or credit/debit card details through the enquiry form or unencrypted email.</p>
+    </section>
+    <section className="detail-section"><h2>Contact for privacy questions</h2>
+      <p>For questions about this policy or your enquiry details, call <Phone /> or email <a href={`mailto:${house.email}`}>{house.email}</a>.</p>
+    </section>
+  </>;
+}
+
+function Terms() {
+  return <>
+    <p>Effective date: <time dateTime="2026-12-09">9 December 2026</time>. By using this website, you agree to the following terms.</p>
+    <section className="detail-section"><h2>Purpose of this website</h2>
+      <p>This website provides room tariff information, arrival guidance, and Somnath pilgrim information for visitors planning a stay at {house.name}, Prabhas Patan, Somnath. It is an informational and stay-enquiry portal and does not take online bookings or process payments.</p>
+    </section>
+    <section className="detail-section"><h2>Enquiries, tariffs and availability</h2>
+      <ul className="info-list">
+        <li>Submitting a stay enquiry, calling <Phone />, or messaging on WhatsApp does not automatically confirm or hold a room reservation.</li>
+        <li>Published room tariffs, security deposits, GST, extra-person charges, and darshan or aarti timings are provided for planning reference and are subject to change without notice.</li>
+        <li>Confirm final room availability, total billing amount, cancellation rules, and check-in instructions directly before making travel arrangements.</li>
+      </ul>
+    </section>
+    <section className="detail-section"><h2>Content and photo credits</h2>
+      <p>Photographs are credited on the <a href="/gallery/#photo-credits">Gallery photo credits</a> section, including images licensed under Creative Commons (CC0 and CC BY-SA 4.0) from Wikimedia Commons.</p>
+    </section>
+    <section className="detail-section"><h2>Limitation of liability</h2>
+      <p>While information is checked regularly, we make no warranty that all third-party schedules, tariffs, or external links (such as Google Maps) are error-free at all times. Use of external links is subject to those services' own terms.</p>
+    </section>
+    <section className="detail-section"><h2>Contact</h2>
+      <p>Questions about these terms can be directed to <Phone /> or <a href={`mailto:${house.email}`}>{house.email}</a>.</p>
+    </section>
+  </>;
+}
+
+const views = {
+  '/rooms/': Rooms,
+  '/facilities/': Facilities,
+  '/pilgrim-guide/': Pilgrimage,
+  '/gallery/': Gallery,
+  '/contact/': Contact,
+  '/stay-enquiry/': Enquiry,
+  '/faq/': Faq,
+  '/privacy-policy/': PrivacyPolicy,
+  '/terms/': Terms,
+};
+const navHidden = new Set(['/faq/', '/privacy-policy/', '/terms/']);
 
 function App({ route }) {
   const home = route === '/';
@@ -416,7 +475,7 @@ function App({ route }) {
         <p>{house.alternateName} · {house.manager}</p>
       </div>
       <div className="navigation"><nav className="wrap" aria-label="Main navigation">
-        {Object.entries(pages).filter(([path]) => path !== '/faq/').map(([path, [label]]) => <a key={path} href={path} aria-current={route === path ? 'page' : undefined} className={path === enquiry ? 'nav-book' : undefined}>{label}</a>)}
+        {Object.entries(pages).filter(([path]) => !navHidden.has(path)).map(([path, [label]]) => <a key={path} href={path} aria-current={route === path ? 'page' : undefined} className={path === enquiry ? 'nav-book' : undefined}>{label}</a>)}
       </nav></div>
     </header>
     <main id="main" tabIndex={-1}>
@@ -454,7 +513,11 @@ function App({ route }) {
       </div>
       <div className="wrap footer-note">
         <p>Information checked <time dateTime="2026-12-09">9 December 2026</time>.</p>
-        <a href="/gallery/#photo-credits">Photo credits</a>
+        <div className="footer-links">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Use</a>
+          <a href="/gallery/#photo-credits">Photo credits</a>
+        </div>
       </div>
     </footer>
     <FloatingContact />

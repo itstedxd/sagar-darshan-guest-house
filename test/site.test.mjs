@@ -22,7 +22,7 @@ test('all eight pages are prerendered and connected by real links', () => {
       const path = href.split('?')[0];
       if (!/\.[a-z]+$/i.test(path)) assert.ok(pagePath(path), `${route} links to ${href}`);
     }
-    if (route !== '/faq/') assert.ok(document.includes(`href="${route}" aria-current="page"`), route);
+    if (!['/faq/', '/privacy-policy/', '/terms/'].includes(route)) assert.ok(document.includes(`href="${route}" aria-current="page"`), route);
     assert.ok(root.includes(`href="${route}"`), route);
   }
   assert.equal(titles.size, routes.length);
@@ -135,7 +135,7 @@ test('every page has a footer with reception details and ways to plan a stay', (
   for (const [route, document] of Object.entries(html)) {
     const footer = document.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
     assert.ok(footer, route);
-    for (const link of ['/rooms/', '/faq/', '/stay-enquiry/', '/gallery/#photo-credits', `tel:${property.phone}`, `tel:${property.centralPhone}`]) {
+    for (const link of ['/rooms/', '/faq/', '/stay-enquiry/', '/privacy-policy/', '/terms/', '/gallery/#photo-credits', `tel:${property.phone}`, `tel:${property.centralPhone}`]) {
       assert.ok(footer.includes(`href="${link}"`), `${route}: ${link}`);
     }
     assert.ok(footer.includes(property.street));
