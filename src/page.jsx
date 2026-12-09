@@ -370,6 +370,20 @@ function Enquiry() {
   </section></>;
 }
 
+const faqPlainEntries = [
+  ['Can I book and pay on this website?', 'No. You can prepare a stay enquiry or call reception at +91 73403 20166. A room is not reserved until the booking desk confirms it.'],
+  ['Are the deposit and tariff the same?', 'No. The tariff table shows each amount separately. GST applies at billing; confirm the total for your dates with the booking desk.'],
+  ['When can I check in and what should I bring?', 'Check-in is at 11:00 AM and check-out is at 10:00 AM. Bring your booking confirmation and valid photo ID for each family member.'],
+  ['Can I get a cradle or an extra bed?', 'The Trust lists both cradles and extra beds. Call +91 73403 20166 before arrival to ask about availability and additional charges.'],
+  ['Do the photos identify a specific room category?', 'No. The room photos show actual guest rooms, but the Trust does not match them to individual tariff categories. Ask reception if the layout matters for your stay.'],
+  ['Does the guest house have dining and hot water?', 'The Trust lists a restaurant that closes at 11:00 PM and solar-heated running hot water. Ask about meals separately when you enquire.'],
+  ['How do I cancel a confirmed stay?', `Email ${house.email} with your guest house name, booking ID, name, registered mobile number, check-in date, cancellation reason and whether the request is for all or part of the booking. Confirm deadlines and any refund directly with the booking desk.`],
+  ['Can I move the check-in date after confirmation?', 'The Trust states that confirmed booking dates cannot be moved. Contact the booking desk to discuss cancellation before making another enquiry.'],
+  ['What are the darshan and aarti timings?', 'Darshan at Shree Somnath Temple is from 6:00 AM to 10:00 PM. Aarti is at 7:00 AM, noon and 7:00 PM.'],
+  ['Can I bring my phone to the temple?', 'Phones, cameras and other electronic devices are not allowed inside Shree Somnath Temple. Allow time to use the cloakroom before entering; a shoe house is also available.'],
+  ['Which station should I use for the guest house?', 'Somnath and Veraval are the nearest railway stations listed by the Trust. Check which station your train serves and use Somnath Mandir Road, Prabhas Patan for directions.'],
+];
+
 function Faq() {
   const questions = [
     ['Can I book and pay on this website?', <>No. You can <a href={enquiry}>prepare a stay enquiry</a> or call reception. A room is not reserved until the booking desk confirms it.</>],
@@ -439,7 +453,7 @@ function App({ route }) {
         </div>
       </div>
       <div className="wrap footer-note">
-        <p>Information checked <time dateTime="2026-12-08">8 December 2026</time>.</p>
+        <p>Information checked <time dateTime="2026-12-09">9 December 2026</time>.</p>
         <a href="/gallery/#photo-credits">Photo credits</a>
       </div>
     </footer>
@@ -452,18 +466,58 @@ export function renderPage(template, origin = '', route = '/') {
   const canonical = page && origin ? `${origin}${route}` : '';
   const title = route === '/' ? `${pages['/'][1]} | Rooms & Tariffs` : `${page?.[1] ?? 'Page not found'} | ${house.name}`;
   const description = page?.[2] ?? 'This page could not be found.';
+  const addressSchema = {
+    '@type': 'PostalAddress',
+    streetAddress: house.street,
+    addressLocality: house.locality,
+    addressRegion: house.region,
+    postalCode: house.postalCode,
+    addressCountry: 'IN',
+  };
+  const geoSchema = {
+    '@type': 'GeoCoordinates',
+    latitude: house.geo.lat,
+    longitude: house.geo.lng,
+  };
+  const contactPoints = [
+    { '@type': 'ContactPoint', telephone: house.phone, contactType: 'reservations', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
+    { '@type': 'ContactPoint', telephone: house.centralPhone, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
+  ];
+  const roomOffers = rooms.map(({ name, beds, tariff }) => ({
+    '@type': 'Offer',
+    name,
+    price: tariff,
+    priceCurrency: 'INR',
+    availability: 'https://schema.org/InStock',
+    itemOffered: {
+      '@type': 'HotelRoom',
+      name,
+      description: `Sea-facing ${name} with ${beds} beds at ${house.name}, Somnath.`,
+      occupancy: { '@type': 'QuantitativeValue', maxValue: beds },
+    },
+    ...(origin && { url: `${origin}/rooms/#${roomSlug(name)}` }),
+  }));
   const schema = route === '/' ? {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
+    ...(origin && { '@id': `${origin}/#lodging` }),
     name: house.name,
     alternateName: house.alternateName,
+    description,
     telephone: house.phone,
+    email: house.email,
+    priceRange: house.priceRange,
+    currenciesAccepted: house.currenciesAccepted,
+    paymentAccepted: house.paymentAccepted,
     ...(origin && { image: `${origin}/images/guest-house-exterior.webp` }),
-    address: { '@type': 'PostalAddress', streetAddress: house.street, addressLocality: house.locality, addressRegion: house.region, postalCode: house.postalCode, addressCountry: 'IN' },
+    address: addressSchema,
+    geo: geoSchema,
     hasMap: house.directions,
     checkinTime: `${house.checkin}:00+05:30`,
     checkoutTime: `${house.checkout}:00+05:30`,
+    contactPoint: contactPoints,
     amenityFeature: house.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    makesOffer: roomOffers,
     ...(canonical && { url: canonical }),
   } : canonical ? {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -472,23 +526,120 @@ export function renderPage(template, origin = '', route = '/') {
       { '@type': 'ListItem', position: 2, name: page[0], item: canonical },
     ],
   } : null;
+
+  let extraSchema = null;
+  if (route === '/' && origin) {
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      name: house.name,
+      alternateName: house.alternateName,
+      url: `${origin}/`,
+      inLanguage: 'en-IN',
+      publisher: { '@type': 'Organization', name: house.manager },
+    };
+  } else if (route === '/faq/') {
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqPlainEntries.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    };
+  } else if (route === '/rooms/') {
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'OfferCatalog',
+      name: `${house.name} Room Tariffs`,
+      itemListElement: roomOffers,
+    };
+  } else if (route === '/contact/') {
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      name: title,
+      description,
+      ...(canonical && { url: canonical }),
+      mainEntity: {
+        '@type': 'LodgingBusiness',
+        name: house.name,
+        telephone: house.phone,
+        email: house.email,
+        address: addressSchema,
+        geo: geoSchema,
+        hasMap: house.directions,
+        contactPoint: contactPoints,
+      },
+    };
+  } else if (route === '/pilgrim-guide/') {
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: pages['/pilgrim-guide/'][1],
+      description,
+      datePublished: '2026-12-08',
+      dateModified: '2026-12-09',
+      inLanguage: 'en-IN',
+      author: { '@type': 'Organization', name: house.name },
+      publisher: { '@type': 'Organization', name: house.name },
+      ...(origin && { image: `${origin}/images/somnath-temple-1280.webp`, mainEntityOfPage: `${origin}/pilgrim-guide/` }),
+    };
+  } else if (route === '/gallery/' && origin) {
+    extraSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'ImageGallery',
+      name: pages['/gallery/'][1],
+      description,
+      url: `${origin}/gallery/`,
+      associatedMedia: [
+        ...Object.entries(propertyPhotos).map(([name, [caption, alt]]) => ({
+          '@type': 'ImageObject',
+          contentUrl: `${origin}/images/guest-house-${name}.webp`,
+          caption,
+          description: alt,
+        })),
+        ...roomViews.map(({ src, caption, alt }) => ({
+          '@type': 'ImageObject',
+          contentUrl: `${origin}${src}`,
+          caption,
+          description: alt,
+        })),
+      ],
+    };
+  }
+
   const meta = (key, content, attribute = 'name') => <meta {...{ [attribute]: key }} content={content} />;
   const head = renderToStaticMarkup(<>
     <title>{title}</title>{meta('description', description)}
-    {!canonical && meta('robots', 'noindex,follow')}
+    {canonical
+      ? meta('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
+      : meta('robots', 'noindex,follow')}
+    {meta('geo.region', 'IN-GJ')}
+    {meta('geo.placename', 'Prabhas Patan, Somnath, Gujarat')}
+    {meta('geo.position', `${house.geo.lat};${house.geo.lng}`)}
+    {meta('ICBM', `${house.geo.lat}, ${house.geo.lng}`)}
+    {route === '/' && <link rel="preload" as="image" href="/images/guest-house-exterior.webp" fetchPriority="high" />}
     {meta('og:type', 'website', 'property')}{meta('og:locale', 'en_IN', 'property')}
+    {meta('og:site_name', house.name, 'property')}
     {meta('og:title', title, 'property')}{meta('og:description', description, 'property')}
     {meta('twitter:card', canonical ? 'summary_large_image' : 'summary')}
     {meta('twitter:title', title)}{meta('twitter:description', description)}
     {canonical && <>
-      <link rel="canonical" href={canonical} />{meta('og:url', canonical, 'property')}
+      <link rel="canonical" href={canonical} />
+      <link rel="alternate" hrefLang="en-IN" href={canonical} />
+      <link rel="alternate" hrefLang="x-default" href={canonical} />
+      {meta('og:url', canonical, 'property')}
       {meta('og:image', `${origin}/images/guest-house-social.jpg`, 'property')}
       {meta('og:image:width', '1200', 'property')}{meta('og:image:height', '630', 'property')}
       {meta('og:image:alt', propertyPhotos.exterior[1], 'property')}
       {meta('twitter:image', `${origin}/images/guest-house-social.jpg`)}{meta('twitter:image:alt', propertyPhotos.exterior[1])}
     </>}
   </>);
-  const jsonLd = schema ? `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>` : '';
+  const toLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replaceAll('<', '\\u003c')}</script>`;
+  const jsonLd = [schema, extraSchema].filter(Boolean).map(toLd).join('\n');
   return template.replace('<!--page-head-->', () => `${head}\n${jsonLd}`)
     .replace('<!--page-body-->', () => renderToStaticMarkup(<App route={route} />));
 }

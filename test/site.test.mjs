@@ -150,3 +150,34 @@ test('homepage pairs the property with three direct actions and keeps the full t
   assert.match(html['/rooms/'], /<caption>Published tariffs and separate deposits/);
   assert.ok(root.indexOf('Published room tariffs') < root.indexOf('Before travelling to Somnath'));
 });
+
+test('full SEO and GEO assets: rich JSON-LD, AI crawlers, hreflang, and llms.txt', async () => {
+  const allSchemas = (document) => Array.from(
+    document.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
+    ([, json]) => JSON.parse(json),
+  );
+  for (const [route, document] of Object.entries(html)) {
+    const blocks = allSchemas(document);
+    assert.ok(blocks.length >= 1, route);
+    assert.ok(document.includes('property="og:site_name"'), route);
+    assert.ok(document.includes('name="geo.region" content="IN-GJ"'), route);
+  }
+  const homeSchemas = allSchemas(root);
+  assert.equal(homeSchemas[0].geo['@type'], 'GeoCoordinates');
+  assert.equal(homeSchemas[0].makesOffer.length, rooms.length);
+  assert.ok(homeSchemas.some((s) => s['@type'] === 'WebSite'));
+  assert.ok(allSchemas(html['/faq/']).some((s) => s['@type'] === 'FAQPage' && s.mainEntity.length === 11));
+  assert.ok(allSchemas(html['/rooms/']).some((s) => s['@type'] === 'OfferCatalog'));
+  assert.ok(allSchemas(html['/contact/']).some((s) => s['@type'] === 'ContactPage'));
+  assert.ok(allSchemas(html['/pilgrim-guide/']).some((s) => s['@type'] === 'Article'));
+  assert.ok(allSchemas(html['/gallery/']).some((s) => s['@type'] === 'ImageGallery'));
+
+  for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+    assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /`), bot);
+  }
+  const llms = await readFile('dist/llms.txt', 'utf8');
+  const llmsFull = await readFile('dist/llms-full.txt', 'utf8');
+  assert.ok(llms.startsWith(`# ${property.name}`));
+  assert.ok(llms.includes(property.phoneLabel));
+  assert.ok(llmsFull.includes('Shree Somnath Temple Timings'));
+});

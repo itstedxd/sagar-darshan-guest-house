@@ -1,12 +1,12 @@
 export const pages = {
-  '/': ['Home', 'Sagar Darshan Guest House, Somnath', 'Plan a stay at Sagar Darshan Guest House in Prabhas Patan. Find sea-facing rooms, check tariffs, and enquire about a stay near Somnath Temple.'],
-  '/rooms/': ['Rooms & Tariffs', 'Rooms and Tariffs', 'Compare four sea-facing room categories at Sagar Darshan Guest House, including bed counts, published tariffs, deposits and GST notes.'],
-  '/facilities/': ['Facilities', 'Guest House Facilities', 'Find dining, hot water, Wi-Fi and family facilities at Sagar Darshan Guest House, plus what to bring and when to check in.'],
-  '/pilgrim-guide/': ['Pilgrim Guide', 'Somnath Pilgrim Guide', 'Plan your Somnath visit with darshan and aarti times, temple entry guidance, and nearby places of pilgrimage in Prabhas Patan.'],
-  '/gallery/': ['Gallery', 'Sagar Darshan Photo Gallery', 'See photos of rooms at Sagar Darshan Guest House, plus views of Shree Somnath Temple and Bhalka Tirth.'],
-  '/contact/': ['Contact', 'Contact and Directions', 'Find the Sagar Darshan Guest House address, reception and central booking phone numbers, and directions to Prabhas Patan, Somnath.'],
-  '/stay-enquiry/': ['Stay Enquiry', 'Enquire About a Stay', 'Prepare a room enquiry with your dates, room preference and guest count, or call Sagar Darshan Guest House to check availability.'],
-  '/faq/': ['FAQs', 'Frequently Asked Questions', 'Find answers about room tariffs, deposits, arrival, extra beds, date changes and planning your visit to Sagar Darshan Guest House.'],
+  '/': ['Home', 'Sagar Darshan Guest House, Somnath', 'Book sea-facing rooms at Sagar Darshan Guest House, Somnath (Prabhas Patan). Check published tariffs, deposits, darshan timings, or call +91 73403 20166.'],
+  '/rooms/': ['Rooms & Tariffs', 'Sea-Facing Rooms & Tariffs in Somnath', 'Compare Premier Room (₹3,400), Super Deluxe (₹3,800), 2 Bed Suite (₹4,600) and 4 Bed Suite (₹5,000) at Sagar Darshan Guest House near Somnath Temple.'],
+  '/facilities/': ['Facilities', 'Guest House Facilities & Check-In Guide', 'Dining hall, free Wi-Fi, solar hot water, cradles, extra beds, 11:00 AM check-in and arrival checklist for Sagar Darshan Guest House, Somnath.'],
+  '/pilgrim-guide/': ['Pilgrim Guide', 'Somnath Temple Darshan, Aarti & Pilgrim Guide', 'Somnath Temple darshan (6 AM–10 PM) and aarti timings (7 AM, noon, 7 PM), cloakroom tips, and nearby shrines including Triveni Ghat and Bhalka Tirth.'],
+  '/gallery/': ['Gallery', 'Sagar Darshan Guest House Photo Gallery', 'View real photos of sea-facing rooms, dining hall, reception desk, terrace sea views, Shree Somnath Temple and Bhalka Tirth in Prabhas Patan.'],
+  '/contact/': ['Contact', 'Contact, Phone Number & Directions', 'Call +91 73403 20166 or WhatsApp Sagar Darshan Guest House on Somnath Mandir Road, Prabhas Patan. Includes Google Maps directions, train & airport info.'],
+  '/stay-enquiry/': ['Stay Enquiry', 'Enquire About a Room Stay in Somnath', 'Send a room availability enquiry for Sagar Darshan Guest House with your dates, room type and guest count, or call +91 73403 20166 directly.'],
+  '/faq/': ['FAQs', 'Booking, Tariff & Temple Visit FAQs', 'Answers on Sagar Darshan Guest House tariffs, deposits, GST, check-in timings, extra beds, cancellations, darshan hours and nearest railway stations.'],
 };
 
 export function pagePath(pathname) {
