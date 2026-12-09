@@ -319,7 +319,7 @@ function Contact() {
     <section id="reception"><h2>Reception and bookings</h2>
       <p><strong>Guest house:</strong> <Phone /><br /><strong>Landline:</strong> <Phone number={house.landline}>{house.landlineLabel}</Phone></p>
       <p><strong>Central booking office:</strong> <Phone number={house.centralPhone}>{house.centralPhoneLabel}</Phone><br />General enquiries: 8:00 AM to 9:00 PM</p>
-      <p><strong>Booking email:</strong> <a href={`mailto:${house.email}`}>{house.email}</a></p>
+      <p><strong>Booking email:</strong> <a href={`mailto:${house.email}`}>{house.email}</a><br /><strong>General contact:</strong> <a href={`mailto:${house.contactEmail}`}>{house.contactEmail}</a></p>
       <ContactButtons />
       <EnquireLink />
     </section>
@@ -359,7 +359,7 @@ function Enquiry() {
     <aside className="desk enquiry-help" aria-labelledby="enquiry-help-title">
       <h2 id="enquiry-help-title">Contact the booking desk</h2>
       <p><Phone number={house.centralPhone}>{house.centralPhoneLabel}</Phone><br />8:00 AM to 9:00 PM for general enquiries</p>
-      <p><a href={`mailto:${house.email}`}>{house.email}</a></p>
+      <p><strong>Bookings:</strong> <a href={`mailto:${house.email}`}>{house.email}</a><br /><strong>General:</strong> <a href={`mailto:${house.contactEmail}`}>{house.contactEmail}</a></p>
       <p>Include your arrival and departure dates, preferred room type and number of guests. Do not include identity documents or payment details.</p>
       <p><a href="/rooms/">See room tariffs</a> · <a href="/faq/">Read booking FAQs</a></p>
     </aside>
@@ -419,7 +419,7 @@ function PrivacyPolicy() {
       <p>Do not send identity document numbers, Aadhaar/PAN details, or credit/debit card details through the enquiry form or unencrypted email.</p>
     </section>
     <section className="detail-section"><h2>Contact for privacy questions</h2>
-      <p>For questions about this policy or your enquiry details, call <Phone /> or email <a href={`mailto:${house.email}`}>{house.email}</a>.</p>
+      <p>For questions about this policy or your enquiry details, call <Phone /> or email <a href={`mailto:${house.contactEmail}`}>{house.contactEmail}</a>.</p>
     </section>
   </>;
 }
@@ -444,7 +444,7 @@ function Terms() {
       <p>While information is checked regularly, we make no warranty that all third-party schedules, tariffs, or external links (such as Google Maps) are error-free at all times. Use of external links is subject to those services' own terms.</p>
     </section>
     <section className="detail-section"><h2>Contact</h2>
-      <p>Questions about these terms can be directed to <Phone /> or <a href={`mailto:${house.email}`}>{house.email}</a>.</p>
+      <p>Questions about these terms can be directed to <Phone /> or <a href={`mailto:${house.contactEmail}`}>{house.contactEmail}</a>.</p>
     </section>
   </>;
 }
@@ -507,6 +507,7 @@ function App({ route }) {
           <p className="footer-title">Reception &amp; enquiries</p>
           <p>Guest house: <Phone /><br />Landline: <Phone number={house.landline}>{house.landlineLabel}</Phone></p>
           <p>Central booking office: <Phone number={house.centralPhone}>{house.centralPhoneLabel}</Phone><br />General enquiries: 8:00 AM to 9:00 PM</p>
+          <p>Booking: <a href={`mailto:${house.email}`}>{house.email}</a><br />Contact: <a href={`mailto:${house.contactEmail}`}>{house.contactEmail}</a></p>
           <div className="footer-actions"><EnquireLink /><a href="/contact/">Contact details</a></div>
           <ContactButtons />
         </div>
@@ -543,8 +544,8 @@ export function renderPage(template, origin = '', route = '/') {
     longitude: house.geo.lng,
   };
   const contactPoints = [
-    { '@type': 'ContactPoint', telephone: house.phone, contactType: 'reservations', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
-    { '@type': 'ContactPoint', telephone: house.centralPhone, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
+    { '@type': 'ContactPoint', telephone: house.phone, email: house.email, contactType: 'reservations', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
+    { '@type': 'ContactPoint', telephone: house.centralPhone, email: house.contactEmail, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
   ];
   const roomOffers = rooms.map(({ name, beds, tariff }) => ({
     '@type': 'Offer',

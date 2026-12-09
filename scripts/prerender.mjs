@@ -102,7 +102,8 @@ ${roomSummary}
 - Phone / WhatsApp: ${property.phoneLabel} (https://wa.me/${property.whatsapp})
 - Landline: ${property.landlineLabel}
 - Central booking office: ${property.centralPhoneLabel} (8:00 AM to 9:00 PM)
-- Email: ${property.email}
+- Booking email: ${property.email}
+- Contact email: ${property.contactEmail}
 - Directions: ${property.directions}
 `;
 
