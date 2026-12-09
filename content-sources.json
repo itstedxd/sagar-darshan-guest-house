@@ -1,0 +1,84 @@
+{
+  "checked": "2026-12-08",
+  "sources": [
+    {
+      "url": "https://somnath.org/pilgrim-facilities",
+      "facts": ["Trust management", "name Sagar Darshan Atithi Gruh", "near Somnath Temple", "sea-facing rooms", "room names and bed counts", "tariffs and separate deposits in INR", "GST and extra-person charges", "check-in and check-out", "solar hot water", "restaurant closing time", "guest house payment modes", "darshan and aarti times"]
+    },
+    {
+      "url": "https://somnath.org/guesthouse/guesthouse-booking-new/",
+      "facts": ["official booking portal", "name Sagar Darshan Guest House", "restaurant and Free Wi-Fi", "online payment notice", "property gallery"],
+      "note": "The booking cards show unlabeled amounts that match selected deposits, not the tariff column. The page uses the separately labeled tariff and deposit amounts in Pilgrim Facilities; final charges and availability belong to the official portal. The published table does not explicitly specify the rate period."
+    },
+    {
+      "url": "https://somnath.org/contact/",
+      "facts": ["property-specific mobile and landline numbers", "central booking office number, email and general enquiry hours"]
+    },
+    {
+      "url": "https://somnath.org/guesthouse/booking-cancel-info/",
+      "facts": ["official cancellation instructions"]
+    },
+    {
+      "url": "https://somnath.org/guesthouse/room-booking-success",
+      "facts": ["booking receipt and photo ID at check-in", "room key and vehicle pass instructions"],
+      "note": "Public receipt template contains other potentially stale rules. Follow the actual booking confirmation for current procedures."
+    },
+    {
+      "url": "https://somnath.org/faq/",
+      "facts": ["temple entry, electronic devices, cloakroom, shoe house and temple accessibility", "nearest rail and airport options", "cradles"]
+    },
+    {
+      "url": "https://somnath.org/nearest-places/",
+      "facts": ["Ahilyabai Temple", "Triveni Ghat", "Bhalka Tirth", "Geeta Mandir", "Dehotsarg Tirth"]
+    },
+    {
+      "url": "https://somnath.org/somnath-darshan/",
+      "facts": ["Jyotirlinga tradition", "Chandra tradition", "1951 consecration", "evening sound-and-light show"],
+      "note": "Trust pages give differing show start times and dates for the Ahilyabai shrine, so the site does not publish exact values for those facts."
+    },
+    {
+      "url": "https://girsomnath.nic.in/public-utility/sagar-darshan-guest-house/",
+      "facts": ["name", "Somnath Mandir Road and postal code", "reference to somnath.org"],
+      "note": "The district directory lists a Trust general booking number; the site uses the current Trust contact page's property-specific numbers."
+    },
+    {
+      "url": "https://www.google.com/maps/place?q=place_id:ChIJmcYOKQAz_TsRge8vVFfVRs0",
+      "facts": ["directions place ID", "name, locality, postal code and mobile corroboration"]
+    }
+  ],
+  "images": {
+    "officialPropertyGallery": {
+      "credit": "Shree Somnath Trust",
+      "source": "https://somnath.org/photo-album4",
+      "reuse": "User confirmed permission on 2026-12-08. The website serves local WebP copies and credits the Trust without linking to the old site.",
+      "categoryCoverage": "Official photos show the property interiors but do not identify individual tariff categories.",
+      "files": {
+        "sagar-darshan-room-1.webp": "https://somnath.org/static/img/gallery/album4/4.jpg",
+        "sagar-darshan-room-2.webp": "https://somnath.org/static/img/gallery/album4/5.jpg",
+        "sagar-darshan-room-3.webp": "https://somnath.org/static/img/gallery/album4/6.jpg",
+        "sagar-darshan-room-4.webp": "https://somnath.org/static/img/gallery/album4/2Q3A4402.JPG",
+        "guest-house-exterior.webp": "https://somnath.org/static/img/gallery/album4/2Q3A0640.JPG",
+        "guest-house-social.jpg": "https://somnath.org/static/img/gallery/album4/2Q3A0640.JPG",
+        "guest-house-reception.webp": "https://somnath.org/static/img/gallery/album4/2Q3A0623.JPG",
+        "guest-house-dining.webp": "https://somnath.org/static/img/gallery/album4/2Q3A0388.JPG",
+        "guest-house-terrace.webp": "https://somnath.org/static/img/gallery/album4/2Q3A0476.JPG"
+      }
+    },
+    "templeLandmarkPhoto": {
+      "source": "https://commons.wikimedia.org/wiki/File:%22Aerial_view_of_Somnath_temple_02,_Prabhas_Patan_Gujarat.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/%22Aerial_view_of_Somnath_temple_02%2C_Prabhas_Patan_Gujarat.jpg",
+      "sha1": "1540abcc266f2c2458882a21b08865e8fd40ff1a",
+      "credit": "Ms Sarah Welch",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Resized and re-encoded for the web; cropped for display and social preview.",
+      "note": "Context photograph of the nearby temple, not a guest house or room photograph."
+    },
+    "bhalkaTirthLandmarkPhoto": {
+      "source": "https://commons.wikimedia.org/wiki/File:BHALKA-06.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/BHALKA-06.jpg",
+      "credit": "Manoj Khurana",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Resized and encoded as WebP under the same licence."
+    }
+  }
+}
