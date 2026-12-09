@@ -99,9 +99,7 @@ ${roomSummary}
 ## Contact
 
 - Website: ${origin}/
-- Phone / WhatsApp: ${property.phoneLabel} (https://wa.me/${property.whatsapp})
-- Landline: ${property.landlineLabel}
-- Central booking office: ${property.centralPhoneLabel} (8:00 AM to 9:00 PM)
+- Phone / WhatsApp: ${property.phoneLabel} (https://wa.me/${property.whatsapp}) — 8:00 AM to 9:00 PM
 - Booking email: ${property.email}
 - Contact email: ${property.contactEmail}
 - Directions: ${property.directions}
@@ -120,7 +118,7 @@ ${roomSummary}
 
 ## Booking & Arrival Policies
 
-- Rooms are not booked or paid directly on the website; submit an enquiry or call ${property.phoneLabel} / ${property.centralPhoneLabel}.
+- Rooms are not booked or paid directly on the website; submit an enquiry or call ${property.phoneLabel}.
 - Carry valid photo ID for every family member and your booking confirmation on arrival.
 - Confirmed booking dates cannot be moved; cancellations must be emailed to ${property.email} with booking ID, guest name, registered mobile number, check-in date, and cancellation reason.
 - Cradles and extra beds are available on request; confirm charges with reception before arrival.

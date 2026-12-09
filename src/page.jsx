@@ -185,7 +185,7 @@ function Home() {
       </div>
       <div><h2>Address and reception</h2>
         <address>{house.street}<br />Prabhas Patan, Somnath<br />Gir Somnath, Gujarat {house.postalCode}</address>
-        <p>For directions on the day of travel or questions about arrival, call the guest house at <Phone />. For room availability and booking enquiries, use the central booking desk.</p>
+        <p>For directions on the day of travel, room availability, or booking enquiries, call or WhatsApp <Phone />.</p>
         <div className="actions"><a className="text-link" href="/contact/">Get directions and phone numbers</a><EnquireLink /></div>
       </div>
     </section>
@@ -317,8 +317,7 @@ function Contact() {
       <a className="text-link" href={house.directions}>Get directions in Google Maps</a>
     </section>
     <section id="reception"><h2>Reception and bookings</h2>
-      <p><strong>Guest house:</strong> <Phone /><br /><strong>Landline:</strong> <Phone number={house.landline}>{house.landlineLabel}</Phone></p>
-      <p><strong>Central booking office:</strong> <Phone number={house.centralPhone}>{house.centralPhoneLabel}</Phone><br />General enquiries: 8:00 AM to 9:00 PM</p>
+      <p><strong>Phone / WhatsApp:</strong> <Phone /><br />General enquiries: 8:00 AM to 9:00 PM</p>
       <p><strong>Booking email:</strong> <a href={`mailto:${house.email}`}>{house.email}</a><br /><strong>General contact:</strong> <a href={`mailto:${house.contactEmail}`}>{house.contactEmail}</a></p>
       <ContactButtons />
       <EnquireLink />
@@ -330,7 +329,7 @@ function Contact() {
       width="600" height="450" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
   </section>
   <section className="detail-section two-col" aria-label="Help on arrival">
-    <div><h2>Who to call</h2><p>Call reception for directions on the day of travel, questions about access, or help with an existing stay. Call the central booking office to discuss availability, charges or changes to a confirmation. Have your booking ID to hand if you already have one.</p><a className="text-link" href="/facilities/#arrival">See arrival and vehicle pass instructions</a></div>
+    <div><h2>Who to call</h2><p>Call or WhatsApp <Phone /> for directions on the day of travel, room availability, charges, or help with an existing stay. Have your booking ID to hand if you already have one.</p><a className="text-link" href="/facilities/#arrival">See arrival and vehicle pass instructions</a></div>
     <PropertyPhoto name="reception" />
   </section></>;
 }
@@ -358,7 +357,7 @@ function Enquiry() {
     </section>
     <aside className="desk enquiry-help" aria-labelledby="enquiry-help-title">
       <h2 id="enquiry-help-title">Contact the booking desk</h2>
-      <p><Phone number={house.centralPhone}>{house.centralPhoneLabel}</Phone><br />8:00 AM to 9:00 PM for general enquiries</p>
+      <p><Phone /><br />8:00 AM to 9:00 PM for general enquiries</p>
       <p><strong>Bookings:</strong> <a href={`mailto:${house.email}`}>{house.email}</a><br /><strong>General:</strong> <a href={`mailto:${house.contactEmail}`}>{house.contactEmail}</a></p>
       <p>Include your arrival and departure dates, preferred room type and number of guests. Do not include identity documents or payment details.</p>
       <p><a href="/rooms/">See room tariffs</a> · <a href="/faq/">Read booking FAQs</a></p>
@@ -505,8 +504,7 @@ function App({ route }) {
         </nav>
         <div>
           <p className="footer-title">Reception &amp; enquiries</p>
-          <p>Guest house: <Phone /><br />Landline: <Phone number={house.landline}>{house.landlineLabel}</Phone></p>
-          <p>Central booking office: <Phone number={house.centralPhone}>{house.centralPhoneLabel}</Phone><br />General enquiries: 8:00 AM to 9:00 PM</p>
+          <p>Phone / WhatsApp: <Phone /><br />General enquiries: 8:00 AM to 9:00 PM</p>
           <p>Booking: <a href={`mailto:${house.email}`}>{house.email}</a><br />Contact: <a href={`mailto:${house.contactEmail}`}>{house.contactEmail}</a></p>
           <div className="footer-actions"><EnquireLink /><a href="/contact/">Contact details</a></div>
           <ContactButtons />
@@ -545,7 +543,7 @@ export function renderPage(template, origin = '', route = '/') {
   };
   const contactPoints = [
     { '@type': 'ContactPoint', telephone: house.phone, email: house.email, contactType: 'reservations', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
-    { '@type': 'ContactPoint', telephone: house.centralPhone, email: house.contactEmail, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
+    { '@type': 'ContactPoint', telephone: house.phone, email: house.contactEmail, contactType: 'customer service', areaServed: 'IN', availableLanguage: ['English', 'Hindi', 'Gujarati'] },
   ];
   const roomOffers = rooms.map(({ name, beds, tariff }) => ({
     '@type': 'Offer',

@@ -135,7 +135,7 @@ test('every page has a footer with reception details and ways to plan a stay', (
   for (const [route, document] of Object.entries(html)) {
     const footer = document.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
     assert.ok(footer, route);
-    for (const link of ['/rooms/', '/faq/', '/stay-enquiry/', '/privacy-policy/', '/terms/', '/gallery/#photo-credits', `tel:${property.phone}`, `tel:${property.centralPhone}`]) {
+    for (const link of ['/rooms/', '/faq/', '/stay-enquiry/', '/privacy-policy/', '/terms/', '/gallery/#photo-credits', `tel:${property.phone}`]) {
       assert.ok(footer.includes(`href="${link}"`), `${route}: ${link}`);
     }
     assert.ok(footer.includes(property.street));
